@@ -21,6 +21,9 @@ export interface ProjectTranslation {
   subtitle: string;
   description: string;
   metric: string;
+  highlights: string[];
+  entities: string[];
+  flow: string[];
 }
 
 export interface TranslationContent {
@@ -49,12 +52,15 @@ export interface TranslationContent {
     summary: string;
     locationText: string;
     selectedWorksBtn: string;
+    interactiveCvBtn: string;
     resumePdfBtn: string;
     contactBtn: string;
     portraitStatus: string;
     portraitRole: string;
     portraitAlt: string;
+    localTimeLabel: string;
     stats: {
+      academicValue: string;
       cgpaLabel: string;
       cgpaSub: string;
       projectsLabel: string;
@@ -80,6 +86,10 @@ export interface TranslationContent {
       universityValue: string;
       goalLabel: string;
       goalValue: string;
+      spokenLabel: string;
+      spokenValue: string;
+      availabilityLabel: string;
+      availabilityValue: string;
     };
     services: {
       title: string;
@@ -101,6 +111,15 @@ export interface TranslationContent {
     clearFilters: string;
     viewDetails: string;
     closeModal: string;
+    stackLabel: string;
+    impactLabel: string;
+    highlightsLabel: string;
+    overviewTab: string;
+    architectureTab: string;
+    entitiesLabel: string;
+    dataFlowLabel: string;
+    inquireBtn: string;
+    githubBtn: string;
     clearanceMockup: {
       headerTitle: string;
       library: string;
@@ -146,9 +165,12 @@ export interface TranslationContent {
     stats: {
       reposLabel: string;
       reposSub: string;
+      followersLabel: string;
+      starsSub: (stars: number) => string;
       activeDaysLabel: string;
       activeDaysSub: string;
       contributionsLabel: string;
+      acrossActiveDays: (days: number) => string;
       lastPeriodSub: string;
       streakLabel: string;
       streakUnit: string;
@@ -156,8 +178,11 @@ export interface TranslationContent {
     };
     contributionsSummary: (total: number, periodText: string) => string;
     hoverHint: string;
+    contributionsUnit: string;
     lessLabel: string;
     moreLabel: string;
+    languagesHeading: string;
+    coreStacksLabel: (count: number) => string;
     daysShort: [string, string, string];
     monthsShort: string[];
   };
@@ -182,6 +207,8 @@ export interface TranslationContent {
     portfolioTitle: string;
     portfolioDesc: string;
     portfolioTags: string[];
+    milestonesHeading: string;
+    milestones: { year: string; title: string; summary: string }[];
   };
   certs: {
     kicker: string;
@@ -190,6 +217,9 @@ export interface TranslationContent {
     subtitle: string;
     certificateLabel: string;
     viewLabel: string;
+    openOriginalLabel: string;
+    tracksHeading: string;
+    tracks: { title: string; provider: string; year: string }[];
     items: Record<string, { title: string; issuer: string }>;
   };
   workflow: {
@@ -242,6 +272,12 @@ export interface TranslationContent {
     validationError: string;
     submitBtn: string;
     submitHelper: string;
+    copyLinkBtn: string;
+    linkCopiedLabel: string;
+    formSentNotice: string;
+    topicSelectorLabel: string;
+    topicOptions: string[];
+    saveVcardBtn: string;
   };
   footer: {
     tagline: string;
@@ -261,10 +297,37 @@ export interface TranslationContent {
     goTo: string;
     toggleTheme: string;
     openCli: string;
+    openCv: string;
     sendEmail: string;
+    copyEmail: string;
+    copyLink: string;
+    downloadVcard: string;
     openGithub: string;
     openResume: string;
     projectPrefix: string;
+    workflowNav: string;
+    faqNav: string;
+  };
+  cvModal: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    downloadPdf: string;
+    printBtn: string;
+    summaryHeading: string;
+    educationHeading: string;
+    experienceHeading: string;
+    experienceItems: { role: string; org: string; period: string; summary: string }[];
+    skillsHeading: string;
+    certsHeading: string;
+    languagesHeading: string;
+    closeBtn: string;
+  };
+  toast: {
+    copiedEmail: string;
+    copiedPhone: string;
+    copiedLink: string;
+    savedVcard: string;
   };
 }
 
@@ -288,7 +351,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       searchShortcut: 'Quick Jump (Ctrl+K)',
     },
     hero: {
-      universityKicker: 'Werabe University IT Student · CGPA 3.33 / 4.0',
+      universityKicker: 'Werabe University · B.Sc. Information Technology',
       greetingPrefix: "Hi, I'm",
       nameHighlight: 'Adisu Oche.',
       roles: [
@@ -301,14 +364,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
         'I am an Information Technology student passionate about building useful digital products, developing frontend and backend applications, and understanding the systems that keep technology running. My long-term goal is to become a System Administrator.',
       locationText: 'Wolaita Sodo, Ethiopia',
       selectedWorksBtn: 'Selected works',
+      interactiveCvBtn: 'Interactive CV',
       resumePdfBtn: 'Resume PDF',
       contactBtn: 'Contact me',
       portraitStatus: 'Open to roles',
       portraitRole: 'Werabe University · IT Student',
       portraitAlt: 'Portrait of Adisu Oche Zemedkun',
+      localTimeLabel: 'Ethiopia (EAT)',
       stats: {
-        cgpaLabel: 'Academic CGPA',
-        cgpaSub: 'B.Sc. IT · in progress',
+        academicValue: '4th Year',
+        cgpaLabel: 'Academic Level',
+        cgpaSub: 'B.Sc. IT · Werabe University',
         projectsLabel: 'Projects built',
         projectsSub: 'Web, Android & Databases',
         certsLabel: 'Certifications',
@@ -332,6 +398,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
         universityValue: 'Werabe University',
         goalLabel: 'Goal',
         goalValue: 'System Administrator',
+        spokenLabel: 'Languages',
+        spokenValue: 'Amharic · Afaan Oromoo · English',
+        availabilityLabel: 'Availability',
+        availabilityValue: 'Internships & Junior IT Roles',
       },
       services: [
         {
@@ -371,6 +441,15 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       clearFilters: 'Reset filters',
       viewDetails: 'View details',
       closeModal: 'Close',
+      stackLabel: 'Technologies',
+      impactLabel: 'Key scope',
+      highlightsLabel: 'Key engineering highlights',
+      overviewTab: 'Overview',
+      architectureTab: 'System architecture',
+      entitiesLabel: 'Core modules & data entities',
+      dataFlowLabel: 'Execution flow',
+      inquireBtn: 'Inquire about project',
+      githubBtn: 'View GitHub',
       clearanceMockup: {
         headerTitle: 'WRU Clearance',
         library: 'Library',
@@ -388,6 +467,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'Android app that helps students at Werabe University request and track their clearance from the library, finance and department.',
           metric: 'Tracks clearance status across departments',
+          highlights: [
+            'Student clearance request & status dashboard',
+            'Department, library & finance sign-off tracking',
+            'Lightweight mobile UI designed for campus connectivity',
+          ],
+          entities: ['StudentProfile', 'ClearanceRequest', 'DepartmentApproval', 'FinanceReceipt'],
+          flow: [
+            'Student authenticates & submits semester clearance',
+            'Library, Finance & Department review checklist items',
+            'Real-time status updates to unified cleared badge',
+          ],
         },
         'library-ms': {
           title: 'Library Management System',
@@ -395,6 +485,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'Database-backed library project for book catalogues, member records, borrowing and returns, searching and availability.',
           metric: 'Books, members, borrowing and returns',
+          highlights: [
+            'Real-time book search & availability indexing',
+            'Member registration & borrow/return ledger',
+            'Relational MySQL schema with overdue tracking',
+          ],
+          entities: ['books', 'members', 'borrow_records', 'categories'],
+          flow: [
+            'Librarian catalogues titles with ISBN & copy count',
+            'Member issues book updating available stock atomically',
+            'Return handler reconciles due dates and fine rules',
+          ],
         },
         'school-ms': {
           title: 'School Management System',
@@ -402,6 +503,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'Manages students, teachers, classes and records in a structured database with simple CRUD operations.',
           metric: 'Student, teacher and class records',
+          highlights: [
+            'Unified student, teacher & class roster management',
+            'Clean PHP CRUD workflows with validation',
+            'Structured academic term and section mapping',
+          ],
+          entities: ['students', 'teachers', 'classrooms', 'enrollments'],
+          flow: [
+            'Admin creates academic sections and assigns instructors',
+            'Student profiles map cleanly to term rosters',
+            'CRUD endpoints enforce validated record updates',
+          ],
         },
         'bank-ms': {
           title: 'Bank Management System',
@@ -409,6 +521,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'Organizes customer and account information and models deposits, withdrawals, balance enquiries and transaction records.',
           metric: 'Accounts, deposits and withdrawals',
+          highlights: [
+            'Customer profile & account number registry',
+            'Deposit, withdrawal & balance enquiry ledger',
+            'Transactional history audit trail',
+          ],
+          entities: ['customers', 'accounts', 'transactions', 'audit_log'],
+          flow: [
+            'Customer account opens with unique account ID',
+            'Deposits & withdrawals validate balance constraints',
+            'Every operation writes an immutable ledger entry',
+          ],
         },
         'hotel-ms': {
           title: 'Hotel Management System',
@@ -416,6 +539,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'Handles room records, guest check-in and check-out, bookings and billing in a structured database.',
           metric: 'Rooms, guests, bookings and billing',
+          highlights: [
+            'Room inventory & availability status board',
+            'Guest reservation, check-in & check-out workflow',
+            'Automated stay duration & billing calculation',
+          ],
+          entities: ['rooms', 'guests', 'reservations', 'invoices'],
+          flow: [
+            'Front desk queries open rooms by tier and dates',
+            'Check-in binds guest record to room occupancy state',
+            'Check-out computes nights stayed & generates invoice',
+          ],
         },
         'pharmacy-ms': {
           title: 'Pharmacy Management System',
@@ -423,6 +557,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'Tracks medicine stock, suppliers, sales and expiry records so a pharmacy can manage its inventory.',
           metric: 'Stock, suppliers, sales and expiry',
+          highlights: [
+            'Batch expiry alerts & low-stock monitoring',
+            'Supplier directory & restock tracking',
+            'Point-of-sale billing and inventory deduction',
+          ],
+          entities: ['medicines', 'suppliers', 'sales_orders', 'batch_expiry'],
+          flow: [
+            'Supplier shipments register batch code & expiry date',
+            'Expiry monitor surfaces near-threshold inventory',
+            'Sale checkout deducts batch quantity & logs receipt',
+          ],
         },
         'hospital-ms': {
           title: 'Hospital Management System',
@@ -430,6 +575,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'Manages patient, doctor, appointment and treatment records in one organized database system.',
           metric: 'Patients, doctors and appointments',
+          highlights: [
+            'Patient admission & medical history lookup',
+            'Doctor scheduling & appointment coordination',
+            'Centralized MySQL treatment records',
+          ],
+          entities: ['patients', 'doctors', 'appointments', 'treatments'],
+          flow: [
+            'Reception registers patient card & triage details',
+            'Appointment links patient with doctor time slot',
+            'Clinician records diagnosis & treatment notes',
+          ],
         },
         'university-field-selection': {
           title: 'University & Field Selection Information System',
@@ -437,6 +593,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'Web-based platform that provides university information and helps students explore departments and choose a field of study.',
           metric: 'Helps students choose a field of study',
+          highlights: [
+            'Interactive department & curriculum explorer',
+            'Responsive multi-device guide for new entrants',
+            'Clear comparison of academic streams & careers',
+          ],
+          entities: ['universities', 'departments', 'curriculum_guides', 'career_paths'],
+          flow: [
+            'Student browses colleges and entrance benchmarks',
+            'Department cards compare course load & career outcomes',
+            'Interactive checklist narrows top study choices',
+          ],
         },
         'employee-ms': {
           title: 'Employee Management System',
@@ -444,6 +611,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'Manages employee records, departments, positions and attendance in a structured database.',
           metric: 'Employees, departments and attendance',
+          highlights: [
+            'Staff directory by department & job role',
+            'Daily attendance & leave tracking records',
+            'Fast search & structured reporting views',
+          ],
+          entities: ['employees', 'departments', 'positions', 'attendance_logs'],
+          flow: [
+            'HR assigns staff records to departments & roles',
+            'Daily log captures check-in status & leave flags',
+            'Summary view aggregates monthly department attendance',
+          ],
         },
       },
     },
@@ -488,20 +666,26 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       periodLast: 'Last 12 months',
       period2026: '2026',
       stats: {
-        reposLabel: 'Total repositories',
-        reposSub: 'Public & featured',
+        reposLabel: 'Total Repositories',
+        reposSub: 'Public & Featured',
+        followersLabel: 'GitHub Followers',
+        starsSub: (stars) => `${stars} Repo Stars`,
         activeDaysLabel: 'Active days',
         activeDaysSub: 'Days with commits',
-        contributionsLabel: 'Contributions',
+        contributionsLabel: 'Annual Contributions',
+        acrossActiveDays: (days) => `Across ${days} active coding days`,
         lastPeriodSub: 'Last 12 months',
-        streakLabel: 'Longest streak',
+        streakLabel: 'Longest Streak',
         streakUnit: 'days',
         streakSub: 'Consistent commits',
       },
       contributionsSummary: (total, periodText) => `${total} total contributions recorded ${periodText}`,
-      hoverHint: 'Hover any square to inspect date and count',
+      hoverHint: 'Hover over any square to inspect',
+      contributionsUnit: 'contributions',
       lessLabel: 'Less',
       moreLabel: 'More',
+      languagesHeading: 'Most Used Languages Across Repositories',
+      coreStacksLabel: (count) => `${count} Core Stacks`,
       daysShort: ['Mon', 'Wed', 'Fri'],
       monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
     },
@@ -539,6 +723,29 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       portfolioDesc:
         'Built library, school, bank, hotel, pharmacy, hospital and employee systems plus an Android clearance app.',
       portfolioTags: ['9 featured projects', 'Active GitHub'],
+      milestonesHeading: 'Engineering & academic timeline',
+      milestones: [
+        {
+          year: '2022 – 2023',
+          title: 'CS Foundations & Algorithms',
+          summary: 'Entered Werabe University IT program; mastered C#, Java OOP fundamentals, and problem-solving.',
+        },
+        {
+          year: '2024',
+          title: 'Web & Relational Database Systems',
+          summary: 'Architected PHP and MySQL management platforms for libraries, schools, hotels, hospitals, and banks.',
+        },
+        {
+          year: '2025',
+          title: 'Android Development & Ethiopian Coders',
+          summary: 'Built WRU Clearance App in Android Studio and earned Android Developer Fundamentals via Udacity.',
+        },
+        {
+          year: '2026',
+          title: 'Data Track & System Admin Path',
+          summary: 'Completed Udacity Data Fundamentals, deepened Cisco VLAN & networking knowledge, and refined full-stack craft.',
+        },
+      ],
     },
     certs: {
       kicker: '05. Verified Credentials',
@@ -547,6 +754,25 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       subtitle: 'Credentials earned through online learning platforms — click any card to view larger',
       certificateLabel: 'Verified certificate',
       viewLabel: 'Inspect',
+      openOriginalLabel: 'Open full image',
+      tracksHeading: 'Completed technical tracks & core coursework credentials',
+      tracks: [
+        {
+          title: 'Full-Stack PHP & MySQL Web Systems',
+          provider: 'Academic & Applied Projects',
+          year: '2025',
+        },
+        {
+          title: 'Relational Database Design & SQL',
+          provider: 'Werabe University IT Track',
+          year: '2025',
+        },
+        {
+          title: 'Computer Networking & Systems Admin',
+          provider: 'Cisco VLAN & Windows Foundations',
+          year: '2026',
+        },
+      ],
       items: {
         'android-fundamentals': {
           title: 'Android Developer Fundamentals',
@@ -598,7 +824,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
         },
         {
           q: 'What are you studying?',
-          a: 'I am a fourth-year B.Sc. Information Technology student at Werabe University with a CGPA of 3.33 / 4.0. My long-term goal is to become a System Administrator.',
+          a: 'I am a fourth-year B.Sc. Information Technology student at Werabe University. My long-term goal is to become a System Administrator.',
         },
         {
           q: 'How can I contact you?',
@@ -646,6 +872,18 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       validationError: 'Please complete all required fields (minimum 10 characters in message).',
       submitBtn: 'Send message to Adisu',
       submitHelper: 'Opens your email client with the message pre-filled.',
+      copyLinkBtn: 'Copy portfolio link',
+      linkCopiedLabel: 'Link copied',
+      formSentNotice: 'Opening your email app with your message prepared.',
+      topicSelectorLabel: 'Quick topic',
+      topicOptions: [
+        'Internship / Junior Role',
+        'Web App Project',
+        'Database System',
+        'Android App',
+        'IT Support & Networking',
+      ],
+      saveVcardBtn: 'Save Contact (.vcf)',
     },
     footer: {
       tagline: 'IT Student · Wolaita Sodo, Ethiopia',
@@ -654,9 +892,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
     cli: {
       title: 'adisu@developer-portfolio:~',
       welcome: "Welcome to Adisu's Developer CLI. Type 'help' to view available commands.",
-      inputPlaceholder: "Type 'help', 'about', 'skills', 'projects', 'contact', or 'sudo hire'…",
+      inputPlaceholder: "Type 'help', 'about', 'skills', 'projects', 'contact', 'cv', 'vcard', or 'sudo hire'…",
       unknownCommand: "Unknown command. Type 'help' to see supported commands.",
-      helpText: 'Available commands: about, skills, projects, contact, sudo hire, clear',
+      helpText: 'Available commands: about, skills, projects, contact, cv, vcard, sudo hire, clear',
       aboutText: 'Adisu Oche Zemedkun — 4th-year IT student, Werabe University. Goal: System Administrator.',
     },
     commandPalette: {
@@ -665,10 +903,52 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       goTo: 'Jump to',
       toggleTheme: 'Toggle light / dark theme',
       openCli: 'Open developer CLI',
+      openCv: 'Open interactive CV preview',
       sendEmail: 'Send email to Adisu',
+      copyEmail: 'Copy email address',
+      copyLink: 'Copy portfolio URL',
+      downloadVcard: 'Download contact card (.vcf)',
       openGithub: 'Open GitHub profile',
       openResume: 'Open Resume PDF',
       projectPrefix: 'Project',
+      workflowNav: 'Workflow',
+      faqNav: 'FAQ',
+    },
+    cvModal: {
+      badge: 'Curriculum Vitae',
+      title: 'Adisu Oche Zemedkun',
+      subtitle: '4th-Year B.Sc. Information Technology · Werabe University · Wolaita Sodo, Ethiopia',
+      downloadPdf: 'Download / Open PDF',
+      printBtn: 'Print CV',
+      summaryHeading: 'Professional Summary',
+      educationHeading: 'Education',
+      experienceHeading: 'Applied Projects & Technical Experience',
+      experienceItems: [
+        {
+          role: 'Android & Full-Stack Developer',
+          org: 'Academic & Personal Portfolio',
+          period: '2024 – 2026',
+          summary:
+            'Designed and delivered 9+ systems including WRU Clearance App (Android Java) and PHP/MySQL platforms for library, school, bank, hotel, pharmacy, hospital, and staff management.',
+        },
+        {
+          role: 'Program Graduate (Android & Data Tracks)',
+          org: 'Udacity · 5 Million Ethiopian Coders',
+          period: '2025 – 2026',
+          summary:
+            'Completed verified industry-aligned fundamentals in Android mobile app development and data analysis workflows.',
+        },
+      ],
+      skillsHeading: 'Core Technical Stack',
+      certsHeading: 'Verified Certifications',
+      languagesHeading: 'Spoken Languages',
+      closeBtn: 'Close',
+    },
+    toast: {
+      copiedEmail: 'Email address copied to clipboard',
+      copiedPhone: 'Phone number copied to clipboard',
+      copiedLink: 'Portfolio link copied to clipboard',
+      savedVcard: 'Downloaded Adisu_Oche.vcf contact card',
     },
   },
 
@@ -691,7 +971,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       searchShortcut: 'ፈጣን ፍለጋ (Ctrl+K)',
     },
     hero: {
-      universityKicker: 'የወራቤ ዩኒቨርሲቲ የIT ተማሪ · CGPA 3.33 / 4.0',
+      universityKicker: 'ወራቤ ዩኒቨርሲቲ · B.Sc. ኢንፎርሜሽን ቴክኖሎጂ',
       greetingPrefix: 'ሰላም፣ እኔ',
       nameHighlight: 'አዲሱ ኦቼ ነኝ።',
       roles: [
@@ -704,14 +984,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
         'እኔ ጠቃሚ ዲጂታል ምርቶችን መገንባት፣ የፊት እና የኋላ ክፍል አፕሊኬሽኖችን ማዘጋጀት እና ቴክኖሎጂን የሚያንቀሳቅሱ ሲስተሞችን መረዳት የሚወድ የኢንፎርሜሽን ቴክኖሎጂ ተማሪ ነኝ። የረጅም ጊዜ ግቤ ሲስተም አድሚኒስትሬተር መሆን ነው።',
       locationText: 'ወላይታ ሶዶ፣ ኢትዮጵያ',
       selectedWorksBtn: 'የተመረጡ ሥራዎች',
+      interactiveCvBtn: 'በይነተገናኝ ሲቪ (CV)',
       resumePdfBtn: 'ሲቪ (PDF)',
       contactBtn: 'አግኙኝ',
       portraitStatus: 'ለሥራ ዝግጁ',
       portraitRole: 'ወራቤ ዩኒቨርሲቲ · የIT ተማሪ',
       portraitAlt: 'የአዲሱ ኦቼ ዘመድኩን ፎቶ',
+      localTimeLabel: 'ኢትዮጵያ (EAT)',
       stats: {
-        cgpaLabel: 'አካዳሚክ CGPA',
-        cgpaSub: 'B.Sc. IT · በሂደት ላይ',
+        academicValue: '4ኛ ዓመት',
+        cgpaLabel: 'የትምህርት ደረጃ',
+        cgpaSub: 'B.Sc. IT · ወራቤ ዩኒቨርሲቲ',
         projectsLabel: 'የተገነቡ ፕሮጀክቶች',
         projectsSub: 'ድር፣ Android እና ዳታቤዝ',
         certsLabel: 'ሰርተፊኬቶች',
@@ -735,6 +1018,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
         universityValue: 'ወራቤ ዩኒቨርሲቲ',
         goalLabel: 'ግብ',
         goalValue: 'ሲስተም አድሚኒስትሬተር',
+        spokenLabel: 'የምናገራቸው ቋንቋዎች',
+        spokenValue: 'አማርኛ · Afaan Oromoo · English',
+        availabilityLabel: 'ዝግጁነት',
+        availabilityValue: 'ለልምምድ እና ለጀማሪ IT ሥራ',
       },
       services: [
         {
@@ -774,6 +1061,15 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       clearFilters: 'ማጣሪያ አጽዳ',
       viewDetails: 'ዝርዝር ይመልከቱ',
       closeModal: 'ዝጋ',
+      stackLabel: 'ቴክኖሎጂዎች',
+      impactLabel: 'ዋና ትኩረት',
+      highlightsLabel: 'ዋና ዋና የምህንድስና ባህሪያት',
+      overviewTab: 'አጠቃላይ ዕይታ',
+      architectureTab: 'የሲስተም መዋቅር',
+      entitiesLabel: 'ዋና ክፍሎች እና የዳታ ሠንጠረዦች',
+      dataFlowLabel: 'የአሠራር ሂደት (Flow)',
+      inquireBtn: 'ስለ ፕሮጀክቱ ጠይቅ',
+      githubBtn: 'GitHub ይመልከቱ',
       clearanceMockup: {
         headerTitle: 'WRU ክሊራንስ',
         library: 'ቤተ-መጻሕፍት',
@@ -791,6 +1087,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'በወራቤ ዩኒቨርሲቲ ተማሪዎች ከቤተ-መጻሕፍት፣ ከፋይናንስ እና ከትምህርት ክፍል ክሊራንስ እንዲጠይቁ እና ሁኔታውን እንዲከታተሉ የሚያግዝ የAndroid መተግበሪያ።',
           metric: 'በክፍሎች መካከል የክሊራንስ ሁኔታን ይከታተላል',
+          highlights: [
+            'የተማሪ ክሊራንስ መጠየቂያ እና የሁኔታ መከታተያ ገጽ',
+            'የትምህርት ክፍል፣ የቤተ-መጻሕፍት እና የፋይናንስ ማጽደቂያ ክትትል',
+            'ለካምፓስ ኔትወርክ ተስማሚ ቀላል የሞባይል በይነገጽ',
+          ],
+          entities: ['StudentProfile', 'ClearanceRequest', 'DepartmentApproval', 'FinanceReceipt'],
+          flow: [
+            'ተማሪው ወደ መተግበሪያው ገብቶ የሴሚስተር ክሊራንስ ይጠይቃል',
+            'ቤተ-መጻሕፍት፣ ፋይናንስ እና ትምህርት ክፍል ሁኔታውን ያጸድቃሉ',
+            'የክሊራንስ ማረጋገጫ በቀጥታ በተማሪው ገጽ ላይ ይታያል',
+          ],
         },
         'library-ms': {
           title: 'የቤተ-መጻሕፍት አስተዳደር ሲስተም',
@@ -798,6 +1105,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'ለመጻሕፍት ዝርዝር፣ የአባላት መዝገብ፣ የብድርና መመለስ ሂደት፣ ፍለጋ እና ተገኝነት በዳታቤዝ የተደገፈ የቤተ-መጻሕፍት ሲስተም።',
           metric: 'መጻሕፍት፣ አባላት፣ ብድር እና መመለስ',
+          highlights: [
+            'ፈጣን የመጻሕፍት ፍለጋ እና የተገኝነት ማሳያ',
+            'የአባላት ምዝገባ እና የብድር/መመለስ መዝገብ',
+            'የመመለሻ ቀን ክትትል ያለው የMySQL ዳታቤዝ መዋቅር',
+          ],
+          entities: ['books', 'members', 'borrow_records', 'categories'],
+          flow: [
+            'ባለሙያው መጻሕፍትን በISBN እና በብዛት ይመዘግባል',
+            'አባል መጽሐፍ ሲዋስ ቀሪው ብዛት ወዲያውኑ ይቀነሳል',
+            'ሲመለስ የመመለሻ ቀን እና መዝገብ ይዘምናል',
+          ],
         },
         'school-ms': {
           title: 'የትምህርት ቤት አስተዳደር ሲስተም',
@@ -805,6 +1123,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'ተማሪዎችን፣ መምህራንን፣ ክፍሎችን እና መዝገቦችን በተደራጀ ዳታቤዝ በቀላል CRUD አሠራር ያስተዳድራል።',
           metric: 'የተማሪዎች፣ የመምህራን እና የክፍል መዝገቦች',
+          highlights: [
+            'የተማሪዎች፣ የመምህራን እና የክፍል የተዋሃደ መዝገብ',
+            'ማረጋገጫ ያለው ቀላል የPHP CRUD የአሠራር ሂደት',
+            'የትምህርት ዘመን እና የክፍል ክፍፍል አደረጃጀት',
+          ],
+          entities: ['students', 'teachers', 'classrooms', 'enrollments'],
+          flow: [
+            'አስተዳዳሪው ክፍሎችን ፈጥሮ መምህራንን ይመድባል',
+            'ተማሪዎች ከሚመለከታቸው ክፍሎች ጋር ይገናኛሉ',
+            'መዝገቦች በተረጋገጠ CRUD ሂደት ይዘምናሉ',
+          ],
         },
         'bank-ms': {
           title: 'የባንክ አስተዳደር ሲስተም',
@@ -812,6 +1141,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'የደንበኞችን እና የሂሳብ መረጃዎችን ያደራጃል እንዲሁም ተቀማጭ፣ ወጪ፣ ቀሪ ሂሳብ ማጣሪያ እና የግብይት መዝገቦችን ያስተናግዳል።',
           metric: 'ሂሳቦች፣ ተቀማጭ ገንዘብ እና ወጪዎች',
+          highlights: [
+            'የደንበኛ መገለጫ እና የሂሳብ ቁጥር አደረጃጀት',
+            'የተቀማጭ፣ የወጪ እና የቀሪ ሂሳብ ማጣሪያ ሥርዓት',
+            'የእያንዳንዱ ግብይት ዝርዝር ታሪክ መዝገብ',
+          ],
+          entities: ['customers', 'accounts', 'transactions', 'audit_log'],
+          flow: [
+            'ለደንበኛው ልዩ የሂሳብ ቁጥር ይከፈታል',
+            'ገቢ እና ወጪ ቀሪ ሂሳብን በማረጋገጥ ይከናወናሉ',
+            'እያንዳንዱ ግብይት በታሪክ መዝገብ ውስጥ ይቀመጣል',
+          ],
         },
         'hotel-ms': {
           title: 'የሆቴል አስተዳደር ሲስተም',
@@ -819,6 +1159,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'የክፍል መዝገቦችን፣ የእንግዳ መግቢያና መውጫ፣ ቦታ ማስያዝ እና የክፍያ ሂሳብን በተደራጀ ዳታቤዝ ያስተዳድራል።',
           metric: 'ክፍሎች፣ እንግዶች፣ ማስያዝ እና ክፍያ',
+          highlights: [
+            'የክፍሎች ዝርዝር እና የባዶነት ሁኔታ ማሳያ',
+            'የእንግዳ ቦታ ማስያዝ፣ መግቢያ እና መውጫ አስተዳደር',
+            'በቆይታ ቀናት መሠረት ራስ-ሰር የክፍያ ስሌት',
+          ],
+          entities: ['rooms', 'guests', 'reservations', 'invoices'],
+          flow: [
+            'ባዶ ክፍሎች በደረጃ እና በቀን ይጣራሉ',
+            'እንግዳ ሲገባ የክፍሉ ሁኔታ ይዘመናል',
+            'ሲወጣ የቆይታ ቀናት ተሰልተው ደረሰኝ ይዘጋጃል',
+          ],
         },
         'pharmacy-ms': {
           title: 'የፋርማሲ አስተዳደር ሲስተም',
@@ -826,6 +1177,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'ፋርማሲ ክምችቱን በአግባቡ እንዲያስተዳድር የመድኃኒት መጠን፣ አቅራቢዎች፣ ሽያጭ እና የአገልግሎት ጊዜ ማብቂያ መዝገቦችን ይከታተላል።',
           metric: 'ክምችት፣ አቅራቢዎች፣ ሽያጭ እና የማብቂያ ቀን',
+          highlights: [
+            'የአገልግሎት ጊዜ ማብቂያ እና የክምችት ማነስ ማንቂያ',
+            'የአቅራቢዎች መዝገብ እና የአቅርቦት ክትትል',
+            'የሽያጭ ደረሰኝ እና ወዲያውኑ ክምችት መቀነስ',
+          ],
+          entities: ['medicines', 'suppliers', 'sales_orders', 'batch_expiry'],
+          flow: [
+            'አዳዲስ መድኃኒቶች ከማብቂያ ቀናቸው ጋር ይመዘገባሉ',
+            'ጊዜው ሊያልቅባቸው የቀረቡ ክምችቶች ይለያሉ',
+            'ሽያጭ ሲፈጸም ክምችቱ በቀጥታ ይቀነሳል',
+          ],
         },
         'hospital-ms': {
           title: 'የሆስፒታል አስተዳደር ሲስተም',
@@ -833,6 +1195,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'የታካሚ፣ የዶክተር፣ የቀጠሮ እና የሕክምና መዝገቦችን በአንድ የተደራጀ የዳታቤዝ ሲስተም ውስጥ ያስተዳድራል።',
           metric: 'ታካሚዎች፣ ዶክተሮች እና ቀጠሮዎች',
+          highlights: [
+            'የታካሚ መዝገብ እና የሕክምና ታሪክ ፈጣን ፍለጋ',
+            'የዶክተሮች መርሐግብር እና የቀጠሮ አስተዳደር',
+            'በአንድ MySQL ዳታቤዝ የተደራጀ የሕክምና መረጃ',
+          ],
+          entities: ['patients', 'doctors', 'appointments', 'treatments'],
+          flow: [
+            'መቀበያ ክፍል የታካሚውን ካርድ ይመዘግባል',
+            'ቀጠሮ ከሚመለከተው ዶክተር ሰዓት ጋር ይያያዛል',
+            'የምርመራ እና የሕክምና ማስታወሻ በዳታቤዝ ይቀመጣል',
+          ],
         },
         'university-field-selection': {
           title: 'የዩኒቨርሲቲ እና የትምህርት መስክ ምርጫ መረጃ ሲስተም',
@@ -840,6 +1213,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'የዩኒቨርሲቲ መረጃ የሚሰጥ እና ተማሪዎች ትምህርት ክፍሎችን እንዲመረምሩና የትምህርት መስክ እንዲመርጡ የሚያግዝ የድር መድረክ።',
           metric: 'ተማሪዎች የትምህርት መስክ እንዲመርጡ ያግዛል',
+          highlights: [
+            'የትምህርት ክፍሎች እና የኮርስ ይዘት አሳሽ',
+            'ለአዲስ ገቢ ተማሪዎች ምላሽ ሰጪ መመሪያ',
+            'የትምህርት ዘርፎች እና የሙያ መስኮች ግልጽ ንጽጽር',
+          ],
+          entities: ['universities', 'departments', 'curriculum_guides', 'career_paths'],
+          flow: [
+            'ተማሪዎች የዩኒቨርሲቲዎችን እና የመግቢያ መስፈርቶችን ያያሉ',
+            'የትምህርት ክፍሎች በኮርስ እና በሥራ ዕድል ይነጻጸራሉ',
+            'ተማሪዎች በፍላጎታቸው ትክክለኛ መስክ ይመርጣሉ',
+          ],
         },
         'employee-ms': {
           title: 'የሠራተኞች አስተዳደር ሲስተም',
@@ -847,6 +1231,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'የሠራተኞችን መዝገብ፣ የሥራ ክፍሎችን፣ የሥራ መደቦችን እና የመገኘት ክትትልን በተደራጀ ዳታቤዝ ያስተዳድራል።',
           metric: 'ሠራተኞች፣ ክፍሎች እና የመገኘት ክትትል',
+          highlights: [
+            'በሥራ ክፍል እና በኃላፊነት የተደራጀ የሠራተኛ መዝገብ',
+            'የዕለት ተዕለት የመገኘት እና የፈቃድ ክትትል',
+            'ፈጣን ፍለጋ እና የተደራጀ የሪፖርት ዕይታ',
+          ],
+          entities: ['employees', 'departments', 'positions', 'attendance_logs'],
+          flow: [
+            'HR ሠራተኞችን ወደ ሥራ ክፍል እና መደብ ይመድባል',
+            'የዕለት ተዕለት መገኘት እና ፈቃድ ይመዘገባል',
+            'ወርሃዊ የክፍል ሪፖርት በቀላሉ ይዘጋጃል',
+          ],
         },
       },
     },
@@ -893,18 +1288,24 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       stats: {
         reposLabel: 'ጠቅላላ ማከማቻዎች',
         reposSub: 'ይፋዊ እና ተመራጭ',
+        followersLabel: 'የGitHub ተከታዮች',
+        starsSub: (stars) => `${stars} የማከማቻ ኮከቦች`,
         activeDaysLabel: 'ንቁ ቀናት',
         activeDaysSub: 'ኮሚት የተደረገባቸው ቀናት',
-        contributionsLabel: 'አስተዋጽኦዎች',
+        contributionsLabel: 'ዓመታዊ አስተዋጽኦ',
+        acrossActiveDays: (days) => `በ${days} ንቁ የኮዲንግ ቀናት ውስጥ`,
         lastPeriodSub: 'ያለፉት 12 ወራት',
         streakLabel: 'ረጅሙ ተከታታይ ቀናት',
         streakUnit: 'ቀናት',
         streakSub: 'ተከታታይ አስተዋጽኦ',
       },
       contributionsSummary: (total, periodText) => `${periodText} ውስጥ የተመዘገቡ ጠቅላላ ${total} አስተዋጽኦዎች`,
-      hoverHint: 'ቀኑን እና ብዛቱን ለማየት ካሬውን ይንኩ ወይም ያሳርፉ',
+      hoverHint: 'ለማየት ማንኛውንም ካሬ ይንኩ ወይም ያሳርፉ',
+      contributionsUnit: 'አስተዋጽኦዎች',
       lessLabel: 'ትንሽ',
       moreLabel: 'ብዙ',
+      languagesHeading: 'በማከማቻዎች ውስጥ በብዛት ጥቅም ላይ የዋሉ ቋንቋዎች',
+      coreStacksLabel: (count) => `${count} ዋና ቴክኖሎጂዎች`,
       daysShort: ['ሰኞ', 'ረቡዕ', 'ዓርብ'],
       monthsShort: ['ጃን', 'ፌብ', 'ማር', 'ኤፕ', 'ሜይ', 'ጁን', 'ጁላ', 'ኦገ', 'ሴፕ', 'ኦክ', 'ኖቬ', 'ዲሴ'],
     },
@@ -942,6 +1343,29 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       portfolioDesc:
         'የቤተ-መጻሕፍት፣ ትምህርት ቤት፣ ባንክ፣ ሆቴል፣ ፋርማሲ፣ ሆስፒታል እና የሠራተኞች ሲስተሞችን ከAndroid ክሊራንስ መተግበሪያ ጋር ገንብቻለሁ።',
       portfolioTags: ['9 ተመራጭ ፕሮጀክቶች', 'ንቁ GitHub'],
+      milestonesHeading: 'የምህንድስና እና የትምህርት ጉዞ',
+      milestones: [
+        {
+          year: '2022 – 2023',
+          title: 'መሠረታዊ ኮምፒውተር ሳይንስ እና አልጎሪዝሞች',
+          summary: 'በወራቤ ዩኒቨርሲቲ የIT ትምህርት በመጀመር C#፣ Java OOP እና የችግር አፈታት መሠረትን ገነባሁ።',
+        },
+        {
+          year: '2024',
+          title: 'የድር እና የተዛማጅ ዳታቤዝ ሲስተሞች',
+          summary: 'ለቤተ-መጻሕፍት፣ ትምህርት ቤት፣ ሆቴል፣ ሆስፒታል እና ባንክ የPHP እና MySQL ሲስተሞችን ገነባሁ።',
+        },
+        {
+          year: '2025',
+          title: 'Android ልማት እና 5 ሚሊዮን ኮደሮች',
+          summary: 'WRU Clearance መተግበሪያን በAndroid Studio ገንብቼ የUdacity Android Fundamentals ሰርተፊኬት አገኘሁ።',
+        },
+        {
+          year: '2026',
+          title: 'የዳታ ትራክ እና የሲስተም አድሚኒስትሬተር ጉዞ',
+          summary: 'የUdacity Data Fundamentals ሰርተፊኬት አጠናቅቄ በCisco VLAN፣ ኔትወርኪንግ እና ሙሉ-ቁልል ሥራ ላይ ተጠመድኩ።',
+        },
+      ],
     },
     certs: {
       kicker: '05. የተረጋገጠ ትምህርት',
@@ -950,6 +1374,25 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       subtitle: 'በመስመር ላይ የትምህርት መድረኮች የተገኙ ሰርተፊኬቶች — ለማስፋት ካርዱን ይንኩ',
       certificateLabel: 'የተረጋገጠ ሰርተፊኬት',
       viewLabel: 'ተመልከት',
+      openOriginalLabel: 'ሙሉ ምስሉን ክፈት',
+      tracksHeading: 'የተጠናቀቁ የቴክኒክ ዘርፎች እና ዋና ኮርሶች',
+      tracks: [
+        {
+          title: 'ሙሉ-ቁልል PHP እና MySQL ድር ሲስተሞች',
+          provider: 'የትምህርት እና የተግባር ፕሮጀክቶች',
+          year: '2025',
+        },
+        {
+          title: 'የተዛማጅ ዳታቤዝ ንድፍ እና SQL',
+          provider: 'ወራቤ ዩኒቨርሲቲ IT ዘርፍ',
+          year: '2025',
+        },
+        {
+          title: 'የኮምፒውተር ኔትወርኪንግ እና ሲስተም አስተዳደር',
+          provider: 'Cisco VLAN እና Windows መሠረታዊ',
+          year: '2026',
+        },
+      ],
       items: {
         'android-fundamentals': {
           title: 'Android Developer Fundamentals',
@@ -1001,7 +1444,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
         },
         {
           q: 'ምን እያጠናህ ነው?',
-          a: 'በወራቤ ዩኒቨርሲቲ የ4ኛ ዓመት የB.Sc. ኢንፎርሜሽን ቴክኖሎጂ ተማሪ ነኝ (CGPA 3.33 / 4.0)። የረጅም ጊዜ ግቤ ሲስተም አድሚኒስትሬተር መሆን ነው።',
+          a: 'በወራቤ ዩኒቨርሲቲ የ4ኛ ዓመት የB.Sc. ኢንፎርሜሽን ቴክኖሎጂ ተማሪ ነኝ። የረጅም ጊዜ ግቤ ሲስተም አድሚኒስትሬተር መሆን ነው።',
         },
         {
           q: 'እንዴት ላገኝህ እችላለሁ?',
@@ -1049,6 +1492,18 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       validationError: 'እባክዎ ሁሉንም አስፈላጊ መስኮች ይሙሉ (ቢያንስ 10 ፊደላት በመልዕክቱ ውስጥ)።',
       submitBtn: 'መልዕክቱን ለአዲሱ ላክ',
       submitHelper: 'መልዕክቱ ተዘጋጅቶ የኢሜይል መተግበሪያዎን ይከፍታል።',
+      copyLinkBtn: 'የፖርትፎሊዮ አገናኝ ቅዳ',
+      linkCopiedLabel: 'አገናኙ ተቀድቷል',
+      formSentNotice: 'መልዕክትዎ ተዘጋጅቶ የኢሜይል መተግበሪያዎ እየተከፈተ ነው።',
+      topicSelectorLabel: 'ፈጣን ርዕስ ይምረጡ',
+      topicOptions: [
+        'የሥራ ልምምድ / ጀማሪ IT',
+        'የድር መተግበሪያ ፕሮጀክት',
+        'የዳታቤዝ ሲስተም',
+        'የAndroid መተግበሪያ',
+        'የIT ድጋፍ እና ኔትወርኪንግ',
+      ],
+      saveVcardBtn: 'አድራሻ አስቀምጥ (.vcf)',
     },
     footer: {
       tagline: 'የIT ተማሪ · ወላይታ ሶዶ፣ ኢትዮጵያ',
@@ -1057,9 +1512,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
     cli: {
       title: 'adisu@developer-portfolio:~',
       welcome: "ወደ አዲሱ Developer CLI እንኳን በደህና መጡ። ትዕዛዞችን ለማየት 'help' ይጻፉ።",
-      inputPlaceholder: "'help', 'about', 'skills', 'projects', 'contact', ወይም 'sudo hire' ይጻፉ…",
+      inputPlaceholder: "'help', 'about', 'skills', 'projects', 'contact', 'cv', 'vcard', ወይም 'sudo hire' ይጻፉ…",
       unknownCommand: "ያልታወቀ ትዕዛዝ። የሚሰሩ ትዕዛዞችን ለማየት 'help' ይጻፉ።",
-      helpText: 'ትዕዛዞች: about, skills, projects, contact, sudo hire, clear',
+      helpText: 'ትዕዛዞች: about, skills, projects, contact, cv, vcard, sudo hire, clear',
       aboutText: 'አዲሱ ኦቼ ዘመድኩን — በወራቤ ዩኒቨርሲቲ የ4ኛ ዓመት የIT ተማሪ። ግብ: ሲስተም አድሚኒስትሬተር።',
     },
     commandPalette: {
@@ -1068,10 +1523,52 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       goTo: 'ወደ ክፍል ሂድ',
       toggleTheme: 'ብርሃን / ጨለማ ገጽታ ቀይር',
       openCli: 'Developer CLI ክፈት',
+      openCv: 'በይነተገናኝ ሲቪ (CV) ክፈት',
       sendEmail: 'ለአዲሱ ኢሜይል ላክ',
+      copyEmail: 'የኢሜይል አድራሻ ቅዳ',
+      copyLink: 'የፖርትፎሊዮ አገናኝ ቅዳ',
+      downloadVcard: 'የአድራሻ ካርድ አውርድ (.vcf)',
       openGithub: 'GitHub ክፈት',
       openResume: 'ሲቪ (PDF) ክፈት',
       projectPrefix: 'ፕሮጀክት',
+      workflowNav: 'የሥራ ሂደት',
+      faqNav: 'ጥያቄዎች',
+    },
+    cvModal: {
+      badge: 'ሲቪ (Curriculum Vitae)',
+      title: 'አዲሱ ኦቼ ዘመድኩን',
+      subtitle: '4ኛ ዓመት B.Sc. ኢንፎርሜሽን ቴክኖሎጂ · ወራቤ ዩኒቨርሲቲ · ወላይታ ሶዶ፣ ኢትዮጵያ',
+      downloadPdf: 'PDF ክፈት / አውርድ',
+      printBtn: 'ሲቪ አትም (Print)',
+      summaryHeading: 'የሙያ ማጠቃለያ',
+      educationHeading: 'ትምህርት',
+      experienceHeading: 'የተግባር ፕሮጀክቶች እና ልምድ',
+      experienceItems: [
+        {
+          role: 'የAndroid እና Full-Stack ድር አልሚ',
+          org: 'የዩኒቨርሲቲ እና የግል ፕሮጀክቶች',
+          period: '2024 – 2026',
+          summary:
+            'WRU Clearance App (Android Java) እና የቤተ-መጻሕፍት፣ ትምህርት ቤት፣ ባንክ፣ ሆቴል፣ ፋርማሲ፣ ሆስፒታል እና የሠራተኞች PHP/MySQL ሲስተሞችን ጨምሮ ከ9 በላይ ፕሮጀክቶችን ገንብቻለሁ።',
+        },
+        {
+          role: 'የፕሮግራም ተመራቂ (Android እና Data)',
+          org: 'Udacity · 5 ሚሊዮን የኢትዮጵያ ኮደሮች',
+          period: '2025 – 2026',
+          summary:
+            'በAndroid የሞባይል መተግበሪያ ልማት እና በዳታ ትንተና መሠረታዊ ዘርፎች የተረጋገጡ ሥልጠናዎችን አጠናቅቄያለሁ።',
+        },
+      ],
+      skillsHeading: 'ዋና ዋና የቴክኒክ ክህሎቶች',
+      certsHeading: 'የተረጋገጡ ሰርተፊኬቶች',
+      languagesHeading: 'ቋንቋዎች',
+      closeBtn: 'ዝጋ',
+    },
+    toast: {
+      copiedEmail: 'የኢሜይል አድራሻ ተቀድቷል',
+      copiedPhone: 'የስልክ ቁጥር ተቀድቷል',
+      copiedLink: 'የፖርትፎሊዮ አገናኝ ተቀድቷል',
+      savedVcard: 'የአድራሻ ካርድ (Adisu_Oche.vcf) ወርዷል',
     },
   },
 
@@ -1094,7 +1591,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       searchShortcut: 'Barbaacha saffisaa (Ctrl+K)',
     },
     hero: {
-      universityKicker: 'Barataa IT Yunivarsiitii Warabee · CGPA 3.33 / 4.0',
+      universityKicker: 'Yunivarsiitii Warabee · B.Sc. Teknooloojii Odeeffannoo',
       greetingPrefix: 'Akkam, ani',
       nameHighlight: 'Adisu Oche dha.',
       roles: [
@@ -1107,14 +1604,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
         "Ani barataa Teknooloojii Odeeffannoo oomishoota dijitaalaa faayidaa qaban ijaaruu, appilikeeshinoota fuula duraa fi duubaa misoomsuu, fi sirnoota teknooloojii sochoosan hubachuu jaallatu dha. Kaayyoon koo kan yeroo dheeraa Bulchaa Sirnaa (System Administrator) ta'uu dha.",
       locationText: 'Walayittaa Sooddoo, Itoophiyaa',
       selectedWorksBtn: 'Hojiiwwan filataman',
+      interactiveCvBtn: 'CV (Hojii agarsiisaa)',
       resumePdfBtn: 'CV (PDF)',
       contactBtn: 'Na qunnamaa',
       portraitStatus: 'Hojiif qophii',
       portraitRole: 'Yunivarsiitii Warabee · Barataa IT',
       portraitAlt: 'Suuraa Adisu Oche Zemedkun',
+      localTimeLabel: 'Itoophiyaa (EAT)',
       stats: {
-        cgpaLabel: 'CGPA Barnootaa',
-        cgpaSub: 'B.Sc. IT · itti fufaa jira',
+        academicValue: 'Waggaa 4ffaa',
+        cgpaLabel: 'Sadarkaa Barnootaa',
+        cgpaSub: 'B.Sc. IT · Yunivarsiitii Warabee',
         projectsLabel: 'Pirojektoota ijaaraman',
         projectsSub: 'Weebii, Android fi Deetaabeesii',
         certsLabel: 'Sertifikeetota',
@@ -1138,6 +1638,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
         universityValue: 'Yunivarsiitii Warabee',
         goalLabel: 'Kaayyoo',
         goalValue: 'Bulchaa Sirnaa (SysAdmin)',
+        spokenLabel: 'Afaanota dubbadhu',
+        spokenValue: 'Afaan Oromoo · አማርኛ · English',
+        availabilityLabel: 'Qophii hojii',
+        availabilityValue: 'Shaakala hojii fi gahee IT',
       },
       services: [
         {
@@ -1177,6 +1681,15 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       clearFilters: 'Calaltuu haqi',
       viewDetails: "Bal'inaan ilaali",
       closeModal: 'Cufi',
+      stackLabel: 'Teknooloojiiwwan',
+      impactLabel: 'Xiyyeeffannoo',
+      highlightsLabel: 'Amaloota ijoo ijaarsaa',
+      overviewTab: 'Ilaalcha waliigalaa',
+      architectureTab: 'Caasaa sirnaa',
+      entitiesLabel: 'Kutaalee fi gabatee deetaa ijoo',
+      dataFlowLabel: 'Adeemsa hojii sirnaa',
+      inquireBtn: "Waa'ee pirojektii gaafadhu",
+      githubBtn: 'GitHub ilaali',
       clearanceMockup: {
         headerTitle: 'WRU Clearance',
         library: 'Mana Kitaabaa',
@@ -1194,6 +1707,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'Appii Android barattoonni Yunivarsiitii Warabee mana kitaabaa, faayinaansii fi kutaa barnootaa irraa hayyama (clearance) gaafachuu fi hordofuuf gargaaru.',
           metric: 'Haala clearance kutaalee hunda keessatti hordofa',
+          highlights: [
+            'Daashboordii gaaffii fi hordoffii clearance barattootaa',
+            'Mirkaneessa kutaa barnootaa, mana kitaabaa fi faayinaansii',
+            'Fuula moobaayilaa salphaa networkii kaampaasiif mijaawu',
+          ],
+          entities: ['StudentProfile', 'ClearanceRequest', 'DepartmentApproval', 'FinanceReceipt'],
+          flow: [
+            'Barataan eenyummaa mirkaneessuun clearance gaafata',
+            'Manni kitaabaa, faayinaansii fi kutaan ni mirkaneessu',
+            'Haalli yeroo dhugaa irratti gara mirkanaa’etti jijjiirama',
+          ],
         },
         'library-ms': {
           title: 'Sirna Bulchiinsa Mana Kitaabaa',
@@ -1201,6 +1725,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'Pirojektii kuusaa deetaa kaataalogii kitaabotaa, galmee miseensotaa, liqii fi deebii, barbaachaa fi argama hordofu.',
           metric: 'Kitaabota, miseensota, liqii fi deebii',
+          highlights: [
+            'Barbaacha kitaabotaa fi argama isaanii yeroo dhugaa',
+            'Galmee miseensotaa fi to’annoo liqii/deebii',
+            'Caasaa MySQL guyyaa darbuu hordofu',
+          ],
+          entities: ['books', 'members', 'borrow_records', 'categories'],
+          flow: [
+            'Ogeessi kitaabota ISBN fi baay’inaan galmeessa',
+            'Miseensi yoo liqeeffatu baay’inni ofiin hir’ata',
+            'Yoo deebisu guyyaan deebii fi galmeen ni haaromfama',
+          ],
         },
         'school-ms': {
           title: 'Sirna Bulchiinsa Mana Barumsaa',
@@ -1208,6 +1743,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'Barattoota, barsiisota, kutaalee fi galmeewwan kuusaa deetaa qindaa’e keessatti hojii CRUD salphaan bulcha.',
           metric: 'Galmee barattootaa, barsiisotaa fi kutaalee',
+          highlights: [
+            'Bulchiinsa barattootaa, barsiisotaa fi kutaalee tokkotti',
+            'Adeemsa PHP CRUD qulqulluu mirkaneessa waliin',
+            'Qindoomina seemisteeraa fi kutaalee barnootaa',
+          ],
+          entities: ['students', 'teachers', 'classrooms', 'enrollments'],
+          flow: [
+            'Bulchaan kutaalee uumee barsiisota ramada',
+            'Barattoonni kutaalee isaaniitti qindaa’u',
+            'Adeemsi CRUD ragaa mirkanaa’e haaromsa',
+          ],
         },
         'bank-ms': {
           title: 'Sirna Bulchiinsa Baankii',
@@ -1215,6 +1761,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'Odeeffannoo maamiltootaa fi herregaa qindeessa; kuufama, baasii, madaallii hafee fi galmee daldalaa raawwata.',
           metric: 'Herregota, kuufama fi baasii',
+          highlights: [
+            'Galmee maamiltootaa fi lakkoofsa herregaa',
+            'Kuufama, baasii fi ilaalcha madaallii hafee',
+            'Seenaa daldalaa fi hordoffii galmee',
+          ],
+          entities: ['customers', 'accounts', 'transactions', 'audit_log'],
+          flow: [
+            'Maamilaaf lakkoofsi herregaa addaa banama',
+            'Kuufamni fi baasiin madaallii hafee mirkaneessuun raawwatamu',
+            'Daldalli hundi seenaa galmee keessatti kuufama',
+          ],
         },
         'hotel-ms': {
           title: 'Sirna Bulchiinsa Hoteelaa',
@@ -1222,6 +1779,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'Galmee kutaa, seensaa fi ba’iinsa keessummootaa, qabsiisaa fi kaffaltii kuusaa deetaa qindaa’e keessatti bulcha.',
           metric: 'Kutaalee, keessummoota, qabsiisaa fi kaffaltii',
+          highlights: [
+            'Gabatee kutaalee fi haala argama isaanii',
+            'Qabsiisa, seensaa fi ba’iinsa keessummootaa',
+            'Shallaggii kaffaltii turtii guyyaan ofiin hojjetu',
+          ],
+          entities: ['rooms', 'guests', 'reservations', 'invoices'],
+          flow: [
+            'Kutaaleen duwwaan sadarkaa fi guyyaan barbaadamu',
+            'Seensi keessummaa haala kutaa haaromsa',
+            'Ba’iinsi guyyaa turtii shallagee nagahee baasa',
+          ],
         },
         'pharmacy-ms': {
           title: 'Sirna Bulchiinsa Faarmaasii',
@@ -1229,6 +1797,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'Faarmaasiin qabeenya isaa akka bulchuuf kuufama qorichaa, dhiyeessitoota, gurgurtaa fi guyyaa tajaajilaan ala ta’uu hordofa.',
           metric: 'Kuufama, dhiyeessitoota, gurgurtaa fi yeroo darbuu',
+          highlights: [
+            'Akeekkachiisa yeroo darbuu fi xiqqaachuu kuufamaa',
+            'Galmee dhiyeessitootaa fi hordoffii dhiyeessii',
+            'Gurgurtaa fi hir’ina kuufamaa kallattiin',
+          ],
+          entities: ['medicines', 'suppliers', 'sales_orders', 'batch_expiry'],
+          flow: [
+            'Qorichi haaraan guyyaa tajaajilli itti darbu waliin galmaa’a',
+            'Kuufamni yeroon isaa dhiyaate dursaan mul’ata',
+            'Gurgurtaan ofiin lakkoofsa kuufamaa hir’isa',
+          ],
         },
         'hospital-ms': {
           title: 'Sirna Bulchiinsa Hospitaalaa',
@@ -1236,6 +1815,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'Galmee dhukkubsattootaa, dooktorootaa, beellamaa fi yaalaa sirna kuusaa deetaa qindaa’e tokko keessatti bulcha.',
           metric: 'Dhukkubsattoota, dooktoroota fi beellamoota',
+          highlights: [
+            'Barbaacha saffisaa seenaa yaalaa dhukkubsataa',
+            'Sagantaa dooktorootaa fi qindoomina beellamaa',
+            'Galmee yaalaa kuusaa MySQL keessatti qindaa’e',
+          ],
+          entities: ['patients', 'doctors', 'appointments', 'treatments'],
+          flow: [
+            'Kutaan simannaa kaardii dhukkubsataa galmeessa',
+            'Beellamni yeroo dooktoraa waliin walqabsiifama',
+            'Ogeessi fayyaa seenaa yaalaa kuusaa keessatti galmeessa',
+          ],
         },
         'university-field-selection': {
           title: 'Sirna Odeeffannoo Yunivarsiitii fi Filannoo Damee Barnootaa',
@@ -1243,6 +1833,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'Waltajjii weebii odeeffannoo yunivarsiitii kennuu fi barattoonni kutaalee barnootaa qoratanii damee barnootaa akka filatan gargaaru.',
           metric: 'Barattoonni damee barnootaa akka filatan gargaara',
+          highlights: [
+            'Ibsa kutaalee barnootaa fi sirna barumsaa',
+            'Qajeelfama bilbilaa fi kompiyuuteraaf mijatu',
+            'Walbira qabinsa damee barnootaa fi carraa hojii',
+          ],
+          entities: ['universities', 'departments', 'curriculum_guides', 'career_paths'],
+          flow: [
+            'Barattoonni yunivarsiitii fi qabxii seensaa ilaalu',
+            'Dameewwan barnootaa koorsii fi carraa hojiin madaalamu',
+            'Barataan damee fedhii isaatiin walsimu filata',
+          ],
         },
         'employee-ms': {
           title: 'Sirna Bulchiinsa Hojjettootaa',
@@ -1250,6 +1851,17 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
           description:
             'Galmee hojjettootaa, kutaalee hojii, gita hojii fi hordoffii argamaa kuusaa deetaa qindaa’e keessatti bulcha.',
           metric: 'Hojjettoota, kutaalee fi argama',
+          highlights: [
+            'Galmee hojjettootaa kutaa fi gita hojiin qindaa’e',
+            'Hordoffii argama guyyaa fi hayyama boqonnaa',
+            'Barbaacha saffisaa fi gabaasa qindaa’aa',
+          ],
+          entities: ['employees', 'departments', 'positions', 'attendance_logs'],
+          flow: [
+            'Kutaan HR hojjettoota kutaa fi gita hojiitti ramada',
+            'Argamni guyyaa fi hayyamni boqonnaa ni galmaa’a',
+            'Gabaasni ji’aa kutaa hojiin qindaa’ee dhiyaata',
+          ],
         },
       },
     },
@@ -1294,20 +1906,26 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       periodLast: "Ji'oota 12 darban",
       period2026: '2026',
       stats: {
-        reposLabel: 'Walitti qabama kuusaawwanii',
-        reposSub: 'Ifaa fi filatamaa',
+        reposLabel: 'Walitti Qabama Kuusaawwanii',
+        reposSub: 'Ifaa fi Filatamaa',
+        followersLabel: 'Hordoftoota GitHub',
+        starsSub: (stars) => `Urjiiwwan Kuusaa ${stars}`,
         activeDaysLabel: 'Guyyoota sochii',
         activeDaysSub: 'Guyyoota koodiin itti ergame',
-        contributionsLabel: 'Gumaachawwan',
+        contributionsLabel: 'Gumaacha Waggaa',
+        acrossActiveDays: (days) => `Guyyoota koodii ${days} keessatti`,
         lastPeriodSub: "Ji'oota 12 darban",
-        streakLabel: 'Walitti fufinsa dheeraa',
+        streakLabel: 'Walitti Fufinsa Dheeraa',
         streakUnit: 'guyyoota',
         streakSub: 'Gumaacha itti fufinsa qabu',
       },
       contributionsSummary: (total, periodText) => `${periodText} keessatti gumaachawwan ${total} galmaa'aniiru`,
-      hoverHint: 'Guyyaa fi lakkoofsa ilaaluuf saanduqa kamirrattiyyuu cuqaasi',
+      hoverHint: 'Qorachuuf saanduqa kamirrattiyyuu cuqaasi',
+      contributionsUnit: 'gumaachawwan',
       lessLabel: 'Xiqqaa',
       moreLabel: 'Hedduu',
+      languagesHeading: 'Afaanota Kuusaawwan Keessatti Baay’inaan Fayyadaman',
+      coreStacksLabel: (count) => `Teknooloojiiwwan Ijoo ${count}`,
       daysShort: ['Wix', 'Rob', 'Jim'],
       monthsShort: ['Ama', 'Gur', 'Bit', 'Elb', 'Cam', 'Wax', 'Ado', 'Hag', 'Ful', 'Onk', 'Sad', 'Mud'],
     },
@@ -1345,6 +1963,29 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       portfolioDesc:
         'Sirnoota mana kitaabaa, mana barumsaa, baankii, hoteelaa, faarmaasii, hospitaalaa fi hojjettootaa appii clearance Android waliin ijaareera.',
       portfolioTags: ['Pirojektoota filatamoo 9', 'GitHub sochii qabu'],
+      milestonesHeading: 'Adeemsa barnootaa fi injiinariingii',
+      milestones: [
+        {
+          year: '2022 – 2023',
+          title: 'Bu’uura Saayinsii Kompiyuuteraa fi DSA',
+          summary: 'Yunivarsiitii Warabeetti barnoota IT jalqabuun C#, Java OOP fi furmaata rakkoo cimsadhe.',
+        },
+        {
+          year: '2024',
+          title: 'Sirnoota Weebii fi Kuusaa Deetaa',
+          summary: 'Mana kitaabaa, mana barumsaa, hoteela, hospitaalaa fi baankiif sirnoota PHP fi MySQL ijaare.',
+        },
+        {
+          year: '2025',
+          title: 'Misooma Android fi Ethiopian Coders',
+          summary: 'Appii WRU Clearance Android Studio keessatti hojjedhee sertifikeetii Android Udacity argadhe.',
+        },
+        {
+          year: '2026',
+          title: 'Data Track fi Karaa Bulchaa Sirnaa',
+          summary: 'Data Fundamentals xumuree, dandeettii Cisco VLAN, networkii fi full-stack guddiseera.',
+        },
+      ],
     },
     certs: {
       kicker: '05. Barumsa mirkanaa’e',
@@ -1353,6 +1994,25 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       subtitle: 'Waltajjiiwwan barnoota toora intarneetii irraa argaman — guddisuuf kaardii cuqaasi',
       certificateLabel: 'Sertifikeetii mirkanaa’e',
       viewLabel: 'Ilaali',
+      openOriginalLabel: 'Suuraa guutuu bani',
+      tracksHeading: 'Koorsiiwwan teeknikaa xumuramanii fi ragaalee barumsaa',
+      tracks: [
+        {
+          title: 'Sirnoota Weebii PHP fi MySQL Full-Stack',
+          provider: 'Pirojektoota Barnootaa fi Hojiirra Oolan',
+          year: '2025',
+        },
+        {
+          title: 'Dizaayinii Kuusaa Deetaa fi SQL',
+          provider: 'Damee IT Yunivarsiitii Warabee',
+          year: '2025',
+        },
+        {
+          title: 'Networkii Kompiyuuteraa fi Bulchiinsa Sirnaa',
+          provider: "Bu'uura Cisco VLAN fi Windows",
+          year: '2026',
+        },
+      ],
       items: {
         'android-fundamentals': {
           title: 'Android Developer Fundamentals',
@@ -1404,7 +2064,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
         },
         {
           q: 'Maal barachaa jirta?',
-          a: "Yunivarsiitii Warabee keessatti barataa waggaa 4ffaa B.Sc. Teknooloojii Odeeffannoo ti (CGPA 3.33 / 4.0). Kaayyoon koo kan yeroo dheeraa Bulchaa Sirnaa (System Administrator) ta'uu dha.",
+          a: "Yunivarsiitii Warabee keessatti barataa waggaa 4ffaa B.Sc. Teknooloojii Odeeffannoo ti. Kaayyoon koo kan yeroo dheeraa Bulchaa Sirnaa (System Administrator) ta'uu dha.",
         },
         {
           q: 'Akkamitti si qunnamuu danda’a?',
@@ -1452,6 +2112,18 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       validationError: 'Maaloo bakkeewwan dirqamaa hunda guutaa (ergaa keessatti yoo xiqqaate qubee 10).',
       submitBtn: 'Ergaa gara Adisu ergi',
       submitHelper: 'Appii imeeyilii keessan ergaa qophaa’e waliin bana.',
+      copyLinkBtn: 'Liinkii poortifooliyoo garagalchi',
+      linkCopiedLabel: 'Liinkiin garagalfame',
+      formSentNotice: 'Appiin imeeyilii keessan ergaa qophaa’e waliin banamaa jira.',
+      topicSelectorLabel: 'Mata duree ariifataa',
+      topicOptions: [
+        'Shaakala hojii / Gahee IT',
+        'Pirojektii Weebii',
+        'Sirna Kuusaa Deetaa',
+        'Appii Android',
+        'Deeggarsa IT fi Networkii',
+      ],
+      saveVcardBtn: 'Teessoo Kuusi (.vcf)',
     },
     footer: {
       tagline: 'Barataa IT · Walayittaa Sooddoo, Itoophiyaa',
@@ -1460,9 +2132,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
     cli: {
       title: 'adisu@developer-portfolio:~',
       welcome: "Gara Developer CLI Adisu baga nagaan dhuftan. Ajajawwan ilaaluuf 'help' barreessaa.",
-      inputPlaceholder: "'help', 'about', 'skills', 'projects', 'contact', ykn 'sudo hire' barreessaa…",
+      inputPlaceholder: "'help', 'about', 'skills', 'projects', 'contact', 'cv', 'vcard', ykn 'sudo hire' barreessaa…",
       unknownCommand: "Ajaja hin beekamne. Ajajawwan jiran ilaaluuf 'help' barreessaa.",
-      helpText: 'Ajajawwan: about, skills, projects, contact, sudo hire, clear',
+      helpText: 'Ajajawwan: about, skills, projects, contact, cv, vcard, sudo hire, clear',
       aboutText: 'Adisu Oche Zemedkun — Barataa IT waggaa 4ffaa, Yunivarsiitii Warabee. Kaayyoo: System Administrator.',
     },
     commandPalette: {
@@ -1471,10 +2143,52 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationContent> = {
       goTo: 'Gara kutaatti deemi',
       toggleTheme: 'Ifaa / Dukkana jijjiiri',
       openCli: 'Developer CLI bani',
+      openCv: 'CV (Hojii agarsiisaa) bani',
       sendEmail: 'Gara Adisu imeeyilii ergi',
+      copyEmail: 'Teessoo imeeyilii garagalchi',
+      copyLink: 'Liinkii poortifooliyoo garagalchi',
+      downloadVcard: 'Kaardii teessoo buufadhu (.vcf)',
       openGithub: 'GitHub bani',
       openResume: 'CV (PDF) bani',
       projectPrefix: 'Pirojektii',
+      workflowNav: 'Adeemsa hojii',
+      faqNav: 'Gaaffilee',
+    },
+    cvModal: {
+      badge: 'CV (Curriculum Vitae)',
+      title: 'Adisu Oche Zemedkun',
+      subtitle: 'Barataa Waggaa 4ffaa B.Sc. IT · Yunivarsiitii Warabee · Walayittaa Sooddoo, Itoophiyaa',
+      downloadPdf: 'PDF Bani / Buufadhu',
+      printBtn: 'CV Maxxansi (Print)',
+      summaryHeading: 'Cuunfaa Ogummaa',
+      educationHeading: 'Barnoota',
+      experienceHeading: 'Pirojektoota Hojiirra Oolanii fi Muuxannoo',
+      experienceItems: [
+        {
+          role: 'Misoomsaa Android fi Full-Stack',
+          org: 'Pirojektoota Yunivarsiitii fi Dhuunfaa',
+          period: '2024 – 2026',
+          summary:
+            'WRU Clearance App (Android Java) fi sirnoota PHP/MySQL kanneen akka mana kitaabaa, mana barumsaa, baankii, hoteelaa, faarmaasii, hospitaalaa fi hojjettootaa dabalatee sirnoota 9+ ijaareera.',
+        },
+        {
+          role: 'Eebbifamaa Sagantaa (Android fi Data)',
+          org: 'Udacity · 5 Million Ethiopian Coders',
+          period: '2025 – 2026',
+          summary:
+            'Leenjiiwwan mirkanaa’an misooma appilikeeshinii Android fi xiinxala deetaa xumureera.',
+        },
+      ],
+      skillsHeading: 'Dandeettiiwwan Teekniikaa Ijoo',
+      certsHeading: 'Sertifikeetota Mirkanaa’an',
+      languagesHeading: 'Afaanota',
+      closeBtn: 'Cufi',
+    },
+    toast: {
+      copiedEmail: 'Teessoon imeeyilii garagalfameera',
+      copiedPhone: 'Lakkoofsi bilbilaa garagalfameera',
+      copiedLink: 'Liinkiin poortifooliyoo garagalfameera',
+      savedVcard: 'Kaardiin teessoo (Adisu_Oche.vcf) buufameera',
     },
   },
 };

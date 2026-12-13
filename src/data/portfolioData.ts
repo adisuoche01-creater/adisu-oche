@@ -49,6 +49,7 @@ export const PROFILE = {
     { name: 'adisu-tech', url: 'https://github.com/adisuoche01-creater/adisu-tech' },
     { name: 'workamawu-media', url: 'https://github.com/adisuoche01-creater/workamawu-media' },
     { name: 'golden-archive-media', url: 'https://github.com/adisuoche01-creater/golden-archive-media' },
+    { name: 'all-9-repositories', url: 'https://github.com/adisuoche01-creater?tab=repositories' },
   ],
 };
 

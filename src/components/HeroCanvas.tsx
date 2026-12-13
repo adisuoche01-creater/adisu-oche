@@ -34,8 +34,12 @@ export function HeroCanvas({ theme }: HeroCanvasProps) {
       const parent = canvas.parentElement;
       if (!parent) return;
       const rect = parent.getBoundingClientRect();
-      width = canvas.width = rect.width;
-      height = canvas.height = rect.height;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const count = Math.min(64, Math.max(20, Math.floor((width * height) / 20000)));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
